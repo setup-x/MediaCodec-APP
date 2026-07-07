@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mediakit'
+    compileSdk 33
+    ndkVersion "21.4.7075529"
+
+    defaultConfig {
+        applicationId "com.mediakit"
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+
+        // native-lib：文件测试(NativeDecoder JNI)与实时流(H264PlayApi/live_decoder)均由 Java 加载调用。
+        // 实时流用 NDK 异步回调 AMediaCodec_setAsyncNotifyCallback，需 API>=28，故 minSdk 提至 28。
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17"
+                abiFilters 'arm64-v8a', 'armeabi-v7a'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.18.1"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- 视频层：铺满全屏 -->
+    <SurfaceView
+        android:id="@+id/surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <TextureView
+        android:id="@+id/texture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <com.mediakit.DecoderGLSurfaceView
+        android:id="@+id/gl_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <!-- 同步模式绘制信号驱动 View (1dp, 仅用于持续 invalidate) -->
+    <com.mediakit.DriverView
+        android:id="@+id/driver"
+        android:layout_width="1dp"
+        android:layout_height="1dp"/>
+
+    <!-- 顶部控制栏：半透明浮层，不挤占视频 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:background="#80000000"
+        android:padding="6dp">
+        <Spinner android:id="@+id/sp_mode"  android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/sp_view"  android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/sp_codec" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/sp_size"  android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/sp_fps"   android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/sp_sync"  android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/sp_duration" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btn_test"  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开始测试"/>
+        <Button android:id="@+id/btn_grid"  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="多宫格"/>
+    </LinearLayout>
+
+    <!-- 底部结果：半透明浮层 -->
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:padding="10dp"
+        android:textSize="13sp"
+        android:textColor="#FFFFFF"
+        android:background="#80000000"
+        android:text="选择参数后点击开始测试"/>
+</FrameLayout>
